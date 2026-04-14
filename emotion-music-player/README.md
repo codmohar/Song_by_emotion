@@ -55,8 +55,6 @@ python -m venv venv
 # Activate virtual environment
 # On Windows:
 venv\Scripts\activate
-# On Mac/Linux:
-source venv/bin/activate
 
 # Install dependencies
 pip install -r requirements.txt
@@ -99,23 +97,6 @@ The application will start at `http://localhost:5000`
 | Surprise | Exciting, energetic |
 | Disgust | Clean, fresh, uplifting |
 | Neutral | Chill, background, focus |
-
-## Troubleshooting
-
-### Camera not working
-- Ensure browser has camera permissions
-- Check if another application is using the camera
-- Try using a different browser (Chrome recommended)
-
-### YouTube playback not working
-- Verify your YouTube API key is correct
-- Check that YouTube Data API v3 is enabled in Google Cloud Console
-- Ensure you have internet connection
-
-### Emotion detection errors
-- Ensure good lighting conditions
-- Face should be clearly visible in the camera frame
-- First run may download emotion models (takes time)
 
 ## Project Structure
 
