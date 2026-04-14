@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.youtube.com/iframe_api"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 Emotion Music Player</h1>
+        <p class="subtitle">Detect your emotion and let YouTube play the perfect music</p>
+        
+        <div class="main-section" id="mainSection" style="display: none;">
+            <div class="camera-container">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                <div class="auto-settings">
+                    <label class="auto-toggle">
+                        <input type="checkbox" id="autoDetectToggle" checked>
+                        Auto-detect emotion
+                    </label>
+                    <label for="holdDurationSelect">Hold expression:</label>
+                    <select id="holdDurationSelect" class="hold-duration-select">
+                        <option value="2">2 sec</option>
+                        <option value="3">3 sec</option>
+                        <option value="4">4 sec</option>
+                        <option value="5" selected>5 sec</option>
+                    </select>
+                </div>
+                <button id="captureBtn" class="btn btn-capture">📷 Manual Detect (optional)</button>
+            </div>
+            
+            <div class="emotion-result" id="emotionResult" style="display: none;">
+                <h2>Detected Emotion</h2>
+                <div class="emotion-display" id="emotionDisplay"></div>
+                <div class="emotion-bars" id="emotionBars"></div>
+                <div class="language-picker">
+                    <label for="languageSelect">Song Language:</label>
+                    <select id="languageSelect" class="language-select">
+                        <option value="any">Any</option>
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi</option>
+                        <option value="tamil">Tamil</option>
+                        <option value="bengali">Bengali</option>
+                        <option value="telugu">Telugu</option>
+                        <option value="malayalam">Malayalam</option>
+                        <option value="kannada">Kannada</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="korean">Korean</option>
+                        <option value="japanese">Japanese</option>
+                    </select>
+                </div>
+                <button id="playMusicBtn" class="btn btn-music">🎶 Play Music for this Emotion</button>
+            </div>
+            
+            <div class="now-playing" id="nowPlaying" style="display: none;">
+                <h2>Now Playing</h2>
+                <div class="track-info">
+                    <p class="track-name" id="videoTitle"></p>
+                    <p class="track-artist" id="videoChannel"></p>
+                    <a id="youtubeLink" href="#" target="_blank" class="btn btn-spotify">Open in YouTube</a>
+                </div>
+                <div id="youtubePlayer"></div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
